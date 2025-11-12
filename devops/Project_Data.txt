@@ -1,0 +1,37 @@
+Worked on QRE data migration Project which has 2 applications - Trackwise && QEI  
+
+Source was : Oracle 
+Target was : Snowflake
+
+Trackwise && QEI Application it has oracle tables which we needs to loaded into snowflake database tables and it was 
+one time load only.  so there were 2 types of oracle tables -- simple table and table that has an attachments.
+
+So we created 2 FLOWS - 1) Load simple oracle table into snowflake database
+                        2) Load oracle Attachment table into snowflake database  
+
+so there were 2 oracle table whcih has some attachments and its path physically stored in table and it stored in BLOB and CLOB columns.
+So oracle supports BLOB and CLOB data type but to store those attachments name and data in snowflake, snowflake doesnt support the
+BLOB and CLOB data type. So we created java routines to convert the BLOB and CLOB data into ID STRING data type which is supported in snowflake 
+and load all the attachment in S3 bucket and store that attachments name and thier URL path in snowflake table. 
+
+1)I worked on for Trackwise && QEI framework jobs and performed end to end testing for the project.
+2)complete souce and target analysis.
+3)scheduling ETL plan in TMC and done log and execution monitoring.
+4)Worked on Email notification jobs. Whenever the respective sources load data into different target it sends the email notification
+to respective Target team members with load logs.
+
+ETL Framework jobs:
+
+1.  Generate new batch_id with N as batch status.
+2.	Load context file data into Talend.
+3.	Make the connection with the source (Remote File Server) and target (Snowflake) databases.
+4.  Download the csv files from puffin server to Talend Remote Engine folder.
+5.  Extract file name from remote engine and sent it to transient layer load child job.
+6.  Extract the zip folder with attachments and uploading to S3 bucket.
+7.  Updating the transient layer tables with the S3 bucket link in the file_path_url column.
+8.	Load data from the TRNS tables into the raw and arch tables in Snowflake .
+9.	Update status as Y for current etl_batch_id.
+10.	Send email notification on Success or Error
+
+
+
